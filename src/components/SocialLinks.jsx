@@ -32,7 +32,7 @@ export default function SocialLinks() {
     <section id="social" aria-labelledby="social-title" className="w-full bg-zinc-950 border-b-8 border-zinc-950">
 
       {/* Franja de título */}
-      <div className="w-full border-b-8 border-fertex-red p-8 lg:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
+      <div className="w-full border-b-8 border-fertex-red px-8 py-12 lg:px-12 lg:py-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
         <div>
           <motion.p
             className="uppercase font-bold tracking-widest text-zinc-400 text-sm mb-4 border-l-4 border-fertex-red pl-4"
@@ -75,7 +75,7 @@ export default function SocialLinks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.15 }}
-            className={`group relative flex flex-col justify-between gap-10 md:min-h-[clamp(300px,42svh,460px)] p-6 sm:p-8 lg:p-12 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-fertex-red focus-visible:outline-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
+            className={`group relative flex flex-col justify-between gap-12 md:min-h-[clamp(340px,46svh,500px)] p-8 sm:p-10 lg:p-14 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-fertex-red focus-visible:outline-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
           >
             {/* Fila superior: ícono de la red y flecha de salida */}
             <div className="flex items-start justify-between">
@@ -98,7 +98,7 @@ export default function SocialLinks() {
               <span className="text-outline block font-display font-black uppercase tracking-tighter leading-[0.9] text-[clamp(3rem,15vw,5rem)] md:text-[clamp(3rem,6.6vw,7.5rem)] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
                 {name}
               </span>
-              <div className="mt-6 border-l-4 border-fertex-red pl-4 transition-colors duration-200 [@media(hover:hover)]:group-hover:border-zinc-950">
+              <div className="mt-8 border-l-4 border-fertex-red pl-4 transition-colors duration-200 [@media(hover:hover)]:group-hover:border-zinc-950">
                 <p className="font-sans font-bold text-lg uppercase tracking-widest transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
                   {handle}
                 </p>
