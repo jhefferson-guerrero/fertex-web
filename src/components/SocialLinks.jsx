@@ -75,7 +75,7 @@ export default function SocialLinks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.15 }}
-            className={`group relative flex flex-col justify-between gap-14 md:min-h-[clamp(400px,54svh,580px)] px-8 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-20 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
+            className={`group relative flex flex-col justify-between gap-14 md:min-h-[clamp(400px,54svh,580px)] lg:min-h-[clamp(380px,50svh,540px)] px-8 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
           >
             {/* Fila superior: ícono de la red y flecha de salida */}
             <div className="flex items-start justify-between">
