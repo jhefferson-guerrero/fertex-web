@@ -132,7 +132,7 @@ export default function About() {
             se queda fija mientras se lee el texto, así se ve casi completa en cualquier laptop */}
         <div className="hidden lg:block w-full bg-zinc-50 relative lg:border-r-8 border-zinc-950">
           <div className="lg:sticky lg:top-[var(--header-h)] lg:h-[calc(100svh-var(--header-h))] overflow-hidden">
-            <img src={aboutImage} alt="Entrenamiento FERTEX" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_35%] grayscale contrast-125 brightness-90" />
+            <img src={aboutImage} alt="Entrenamiento FERTEX" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_35%]" />
           </div>
         </div>
 
@@ -158,7 +158,7 @@ export default function About() {
 
           {/* Mobile Only Visual Column (Interleaved) */}
           <motion.div variants={itemVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="block lg:hidden w-full relative min-h-[350px] border-b-8 border-zinc-950">
-            <img src={aboutImage} alt="Entrenamiento FERTEX" loading="lazy" className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 brightness-90" />
+            <img src={aboutImage} alt="Entrenamiento FERTEX" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
 
           {/* Modular Data / Bento Section */}
