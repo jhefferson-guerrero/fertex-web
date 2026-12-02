@@ -75,16 +75,16 @@ export default function SocialLinks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.15 }}
-            className={`group relative flex flex-col justify-between gap-14 md:min-h-[clamp(400px,54svh,580px)] px-8 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-20 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-fertex-red focus-visible:outline-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
+            className={`group relative flex flex-col justify-between gap-14 md:min-h-[clamp(400px,54svh,580px)] px-8 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-20 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
           >
             {/* Fila superior: ícono de la red y flecha de salida */}
             <div className="flex items-start justify-between">
-              <span className="flex h-16 w-16 items-center justify-center border-4 border-zinc-950 bg-white text-zinc-950 shadow-[4px_4px_0px_0px_rgba(24,24,27,1)] transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-zinc-950 [@media(hover:hover)]:group-hover:text-white">
+              <span className="flex h-16 w-16 items-center justify-center border-4 border-zinc-950 bg-white text-zinc-950 shadow-[4px_4px_0px_0px_rgba(24,24,27,1)] transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-zinc-950 [@media(hover:hover)]:group-hover:border-fertex-red [@media(hover:hover)]:group-hover:text-fertex-red [@media(hover:hover)]:group-hover:shadow-[4px_4px_0px_0px_rgba(204,0,0,1)]">
                 <Icon className="h-8 w-8" />
               </span>
               <svg
                 aria-hidden="true"
-                className="h-10 w-10 transition-transform duration-200 [@media(hover:hover)]:group-hover:-translate-y-1 [@media(hover:hover)]:group-hover:translate-x-1 [@media(hover:hover)]:group-hover:text-white"
+                className="h-10 w-10 transition-transform duration-200 [@media(hover:hover)]:group-hover:-translate-y-1 [@media(hover:hover)]:group-hover:translate-x-1 [@media(hover:hover)]:group-hover:text-fertex-red"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -98,11 +98,11 @@ export default function SocialLinks() {
               <span className="text-outline block font-display font-black uppercase tracking-tighter leading-[0.9] text-[clamp(3rem,15vw,5rem)] md:text-[clamp(3rem,6.6vw,7.5rem)] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
                 {name}
               </span>
-              <div className="mt-8 border-l-4 border-fertex-red pl-4 transition-colors duration-200 [@media(hover:hover)]:group-hover:border-zinc-950">
+              <div className="mt-8 border-l-4 border-fertex-red pl-4">
                 <p className="font-sans font-bold text-lg uppercase tracking-widest transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
                   {handle}
                 </p>
-                <p className="mt-1 font-sans font-medium text-base lg:text-lg text-zinc-700 transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
+                <p className="mt-1 font-sans font-medium text-base lg:text-lg text-zinc-700 transition-colors duration-200 [@media(hover:hover)]:group-hover:text-zinc-300">
                   {description}
                 </p>
               </div>
