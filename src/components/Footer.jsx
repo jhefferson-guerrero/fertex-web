@@ -62,9 +62,6 @@ export default function Footer() {
         <p className="text-zinc-400 font-sans font-bold uppercase tracking-widest text-xs">
           &copy; {new Date().getFullYear()} FERTEX ACADEMIA.
         </p>
-        <p className="text-zinc-400 font-sans font-bold uppercase tracking-widest text-xs">
-          SAN JUAN DE LURIGANCHO, LIMA
-        </p>
       </div>
 
     </motion.footer>
