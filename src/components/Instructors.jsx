@@ -65,7 +65,7 @@ export default function Instructors() {
                 loading="lazy"
                 src={instructor.image}
                 alt={instructor.name}
-                className="absolute inset-0 w-full h-full object-cover object-[50%_20%] grayscale contrast-125 brightness-75 group-hover:scale-105 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-90 transition-all duration-700 ease-in-out"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-700 ease-in-out"
               />
             )}
 
