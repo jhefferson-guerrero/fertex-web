@@ -21,13 +21,14 @@ const WORD = {
 // Margen interno para que no se recorten acentos ni letras al enmascarar (se compensa con márgenes negativos)
 const MASK = 'inline-block overflow-hidden align-bottom pt-[0.14em] pb-[0.06em] -mt-[0.14em] -mb-[0.06em] px-[0.04em] -mx-[0.04em]';
 
-export default function RevealTitle({ as = 'h2', parts, breakAt, delay = 0, className = '' }) {
+export default function RevealTitle({ as = 'h2', id, parts, breakAt, delay = 0, className = '' }) {
   const reduceMotion = useReducedMotion();
   const MotionTag = motion[as];
   const partLayout = breakAt === 'always' ? 'block' : breakAt === 'md' ? 'inline md:block' : 'inline';
 
   return (
     <MotionTag
+      id={id}
       className={className}
       variants={CONTAINER(delay)}
       initial={reduceMotion ? false : 'hidden'}

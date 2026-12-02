@@ -425,6 +425,18 @@
     }
   }
 
+  /* Letras solo de contorno (negro); el relleno se activa cambiando el color del texto */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px #09090b;
+  }
+
+  @media (min-width: 768px) {
+    .text-outline {
+      -webkit-text-stroke: 3px #09090b;
+    }
+  }
+
   .text-stroke-fertex {
     -webkit-text-stroke: 3px #CC0000;
   }

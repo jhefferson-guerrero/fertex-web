@@ -18,5 +18,9 @@ export const TRIAL_MESSAGE = 'Hola FERTEX, vengo de su página web. Quiero agend
 export const DEFAULT_MESSAGE =
   'Hola FERTEX, vengo de su página web. Me gustaría saber los horarios y precios de las clases, por favor.';
 
-export const whatsappLink = (message = DEFAULT_MESSAGE) =>
+// Redes sociales
+export const FACEBOOK_URL = 'https://www.facebook.com/FertexVillaFloress/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/fertexvillaflores/';
+
+export const whatsappLink =(message = DEFAULT_MESSAGE) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

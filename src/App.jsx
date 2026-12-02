@@ -9,6 +9,7 @@ import VideoBanner from './components/VideoBanner';
 import Gallery from './components/Gallery';
 import Instructors from './components/Instructors';
 import Location from './components/Location';
+import SocialLinks from './components/SocialLinks';
 import CallToAction from './components/CallToAction';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
@@ -100,6 +101,7 @@ function App() {
         <Instructors />
         <CallToAction />
         <Location />
+        <SocialLinks />
       </main>
       <Footer />
       <WhatsAppButton />

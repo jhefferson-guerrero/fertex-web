@@ -1,0 +1,116 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FACEBOOK_URL, INSTAGRAM_URL } from '../config/contact';
+import RevealTitle from './RevealTitle';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
+
+// Para agregar otra red (por ejemplo TikTok): sumar su enlace en config/contact.js, su ícono en SocialIcons.jsx
+// y un elemento más a esta lista. La rejilla de abajo pasa a 3 columnas con `md:grid-cols-3`.
+const NETWORKS = [
+  {
+    name: 'Facebook',
+    handle: '/FertexVillaFloress',
+    description: 'Novedades, eventos y fotos de la familia FERTEX.',
+    url: FACEBOOK_URL,
+    Icon: FacebookIcon,
+    borders: 'border-b-8 md:border-b-0 md:border-r-8',
+  },
+  {
+    name: 'Instagram',
+    handle: '@fertexvillaflores',
+    description: 'El día a día en el tatami: clases, torneos y logros.',
+    url: INSTAGRAM_URL,
+    Icon: InstagramIcon,
+    borders: '',
+  },
+];
+
+// En pantallas táctiles no existe "pasar el mouse": los efectos de hover solo se activan con mouse,
+// así la celda no se queda roja después de tocarla.
+export default function SocialLinks() {
+  return (
+    <section id="social" aria-labelledby="social-title" className="w-full bg-zinc-950 border-b-8 border-zinc-950">
+
+      {/* Franja de título */}
+      <div className="w-full border-b-8 border-fertex-red p-8 lg:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
+        <div>
+          <motion.p
+            className="uppercase font-bold tracking-widest text-zinc-400 text-sm mb-4 border-l-4 border-fertex-red pl-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          >
+            Comunidad FERTEX
+          </motion.p>
+          <RevealTitle
+            id="social-title"
+            parts={[{ text: 'Síguenos' }, { text: 'en Redes', className: 'text-fertex-red' }]}
+            breakAt="always"
+            delay={0.1}
+            className="font-display font-black text-5xl md:text-6xl lg:text-7xl uppercase text-white tracking-tighter leading-none"
+          />
+        </div>
+        <motion.p
+          className="font-sans text-lg lg:text-xl text-zinc-300 font-medium max-w-sm md:text-right"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
+        >
+          Entérate de cada clase, torneo y logro antes que nadie.
+        </motion.p>
+      </div>
+
+      {/* Una celda grande por red: toda la celda es el enlace */}
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        {NETWORKS.map(({ name, handle, description, url, Icon, borders }, index) => (
+          <motion.a
+            key={name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Seguir a FERTEX en ${name}`}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.15 }}
+            className={`group relative flex flex-col justify-between gap-10 md:min-h-[clamp(300px,42svh,460px)] p-6 sm:p-8 lg:p-12 bg-zinc-50 text-zinc-950 border-zinc-950 transition-colors duration-200 active:bg-zinc-200 [@media(hover:hover)]:hover:bg-fertex-red focus-visible:outline-zinc-950 focus-visible:[outline-offset:-12px] ${borders}`}
+          >
+            {/* Fila superior: ícono de la red y flecha de salida */}
+            <div className="flex items-start justify-between">
+              <span className="flex h-16 w-16 items-center justify-center border-4 border-zinc-950 bg-white text-zinc-950 shadow-[4px_4px_0px_0px_rgba(24,24,27,1)] transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-zinc-950 [@media(hover:hover)]:group-hover:text-white">
+                <Icon className="h-8 w-8" />
+              </span>
+              <svg
+                aria-hidden="true"
+                className="h-10 w-10 transition-transform duration-200 [@media(hover:hover)]:group-hover:-translate-y-1 [@media(hover:hover)]:group-hover:translate-x-1 [@media(hover:hover)]:group-hover:text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="3" d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </div>
+
+            {/* Nombre de la red en letras de contorno que se rellenan al pasar el mouse, como el "24" del inicio */}
+            <div>
+              <span className="text-outline block font-display font-black uppercase tracking-tighter leading-[0.9] text-[clamp(3rem,15vw,5rem)] md:text-[clamp(3rem,6.6vw,7.5rem)] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
+                {name}
+              </span>
+              <div className="mt-6 border-l-4 border-fertex-red pl-4 transition-colors duration-200 [@media(hover:hover)]:group-hover:border-zinc-950">
+                <p className="font-sans font-bold text-lg uppercase tracking-widest transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
+                  {handle}
+                </p>
+                <p className="mt-1 font-sans font-medium text-base lg:text-lg text-zinc-700 transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
+                  {description}
+                </p>
+              </div>
+            </div>
+          </motion.a>
+        ))}
+      </div>
+
+    </section>
+  );
+}
