@@ -29,7 +29,7 @@ const NETWORKS = [
 // así la celda no se queda roja después de tocarla.
 export default function SocialLinks() {
   return (
-    <section id="social" aria-labelledby="social-title" className="w-full bg-zinc-950 border-b-8 border-zinc-950">
+    <section id="social" aria-labelledby="social-title" className="w-full bg-zinc-950">
 
       {/* Franja de título */}
       <div className="w-full border-b-8 border-fertex-red px-8 py-12 lg:px-12 lg:py-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
