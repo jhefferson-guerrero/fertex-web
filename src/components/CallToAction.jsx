@@ -21,7 +21,7 @@ export default function CallToAction() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
         >
-          <p className="font-sans text-xl text-zinc-950 font-bold uppercase tracking-[0.2em]">
+          <p className="font-sans text-xl text-white font-bold uppercase tracking-[0.2em]">
             Da el primer paso. El tatami te espera.
           </p>
         </motion.div>
