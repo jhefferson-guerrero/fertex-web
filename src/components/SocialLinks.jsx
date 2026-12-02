@@ -13,7 +13,7 @@ const NETWORKS = [
     description: 'Novedades, eventos y fotos de la familia FERTEX.',
     url: FACEBOOK_URL,
     Icon: FacebookIcon,
-    borders: 'border-b-8 md:border-b-0 md:border-r-8',
+    borders: 'border-b-4 md:border-b-0 md:border-r-4',
   },
   {
     name: 'Instagram',
