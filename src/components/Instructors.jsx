@@ -44,7 +44,7 @@ export default function Instructors() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
         >
-          Tres disciplinas, tres maestros que te guían en cada paso.
+          Un equipo de maestros que te guía en cada paso.
         </motion.p>
       </div>
 
