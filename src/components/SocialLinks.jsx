@@ -32,7 +32,7 @@ export default function SocialLinks() {
     <section id="social" aria-labelledby="social-title" className="w-full bg-zinc-950">
 
       {/* Franja de título */}
-      <div className="w-full px-8 py-12 lg:px-12 lg:py-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
+      <div className="w-full border-b-8 border-fertex-red px-8 py-12 lg:px-12 lg:py-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8">
         <div>
           <motion.p
             className="uppercase font-bold tracking-widest text-zinc-400 text-sm mb-4 border-l-4 border-fertex-red pl-4"
