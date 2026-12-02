@@ -1,26 +1,58 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import useModal from '../hooks/useModal';
-import imgCapoeira from '../assets/images/fertex-capoeira-entrenamiento-01.webp';
-import imgClase from '../assets/images/fertex-taekwondo-entrenamiento-01.webp';
-import imgMuayThai from '../assets/images/fertex-muaythai-entrenamiento-03.webp';
-import imgMuayThaiItf from '../assets/images/fertex-muaythai-entrenamiento-07.webp';
-import imgPodio from '../assets/images/fertex-taekwondo-medallas-alumnos-03.webp';
-import imgCombate from '../assets/images/fertex-taekwondo-competencia-01.webp';
+// Cada foto tiene dos versiones (carpeta assets/images/gallery): `-sm` (800 px) para el mosaico y como vista
+// previa desenfocada, y `-lg` (1200 px) para el visor. Las originales de gran tamaño siguen en assets/images.
+import capoeiraSm from '../assets/images/gallery/fertex-capoeira-entrenamiento-01-sm.webp';
+import capoeiraLg from '../assets/images/gallery/fertex-capoeira-entrenamiento-01-lg.webp';
+import claseSm from '../assets/images/gallery/fertex-taekwondo-entrenamiento-01-sm.webp';
+import claseLg from '../assets/images/gallery/fertex-taekwondo-entrenamiento-01-lg.webp';
+import muayThaiSm from '../assets/images/gallery/fertex-muaythai-entrenamiento-03-sm.webp';
+import muayThaiLg from '../assets/images/gallery/fertex-muaythai-entrenamiento-03-lg.webp';
+import muayThaiItfSm from '../assets/images/gallery/fertex-muaythai-entrenamiento-07-sm.webp';
+import muayThaiItfLg from '../assets/images/gallery/fertex-muaythai-entrenamiento-07-lg.webp';
+import podioSm from '../assets/images/gallery/fertex-taekwondo-medallas-alumnos-03-sm.webp';
+import podioLg from '../assets/images/gallery/fertex-taekwondo-medallas-alumnos-03-lg.webp';
+import combateSm from '../assets/images/gallery/fertex-taekwondo-competencia-01-sm.webp';
+import combateLg from '../assets/images/gallery/fertex-taekwondo-competencia-01-lg.webp';
 
 // Para cambiar, agregar o quitar fotos basta editar esta lista (el orden es el del mosaico y el del visor).
-// `tile`: tamaño del recuadro; `alt`: pie de foto del visor; `position` (opcional): qué parte se ve al recortar.
+// `sm`/`lg`: versión pequeña (mosaico) y grande (visor); `tile`: tamaño del recuadro; `alt`: pie de foto del visor;
+// `position` (opcional): qué parte se ve al recortar.
 // Las primeras MAIN_COUNT fotos van junto al recuadro de texto (llenan la primera pantalla en escritorio);
 // el resto va en una segunda fila debajo.
 const MAIN_COUNT = 4;
 const PHOTOS = [
-  { src: imgCombate, alt: 'Combate de Taekwondo en competencia', tile: 'col-span-2 row-span-2 lg:col-span-1' },
-  { src: imgClase, alt: 'Clase de Taekwondo', tile: 'col-span-2', position: 'object-[50%_60%]' },
-  { src: imgCapoeira, alt: 'Clase de Capoeira', tile: '' },
-  { src: imgMuayThai, alt: 'Entrenamiento de Muay Thai', tile: '', position: 'object-[40%_center]' },
-  { src: imgMuayThaiItf, alt: 'Muay Thai en acción', tile: '', position: 'object-[50%_8%]' },
-  { src: imgPodio, alt: 'Alumnos en el podio de una competencia', tile: '', position: 'object-[50%_38%]' },
+  { sm: combateSm, lg: combateLg, alt: 'Combate de Taekwondo en competencia', tile: 'col-span-2 row-span-2 lg:col-span-1' },
+  { sm: claseSm, lg: claseLg, alt: 'Clase de Taekwondo', tile: 'col-span-2', position: 'object-[50%_60%]' },
+  { sm: capoeiraSm, lg: capoeiraLg, alt: 'Clase de Capoeira', tile: '' },
+  { sm: muayThaiSm, lg: muayThaiLg, alt: 'Entrenamiento de Muay Thai', tile: '', position: 'object-[40%_center]' },
+  { sm: muayThaiItfSm, lg: muayThaiItfLg, alt: 'Muay Thai en acción', tile: '', position: 'object-[50%_8%]' },
+  { sm: podioSm, lg: podioLg, alt: 'Alumnos en el podio de una competencia', tile: '', position: 'object-[50%_38%]' },
 ];
+
+/**
+ * Foto del visor con "carga progresiva": mientras la versión grande no esté lista se ve la pequeña desenfocada
+ * y, al terminar de cargar, la grande aparece encima con un fundido. Si la grande ya estaba lista (se precargó
+ * en segundo plano), se muestra nítida de inmediato.
+ */
+function ViewerPhoto({ photo, isReady }) {
+  const [needsPlaceholder] = useState(!isReady);
+  return (
+    <div className="colorize relative w-full aspect-square max-h-[calc(100svh-10rem)] overflow-hidden bg-zinc-950">
+      {needsPlaceholder && (
+        <img src={photo.sm} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-contain blur-md scale-105" />
+      )}
+      {isReady && (
+        <img
+          src={photo.lg}
+          alt={photo.alt}
+          className={`absolute inset-0 w-full h-full object-contain ${needsPlaceholder ? 'fade-in' : ''}`}
+        />
+      )}
+    </div>
+  );
+}
 
 const controlBase = 'w-12 h-12 flex items-center justify-center text-white border-4 border-zinc-950 transition-colors';
 const controlClasses = `${controlBase} bg-zinc-950 hover:bg-fertex-red`;
@@ -60,8 +92,10 @@ export default function Gallery() {
   const own = isDesktop ? {} : WHEN_VISIBLE; // en celular cada recuadro anima por su cuenta
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
+  // Fotos grandes ya descargadas y decodificadas (se llena en segundo plano al abrir el visor)
+  const [readyLarge, setReadyLarge] = useState(() => new Set());
 
-  const open = (index, e) => {
+  const open =(index, e) => {
     triggerRef.current = e.currentTarget;
     setActiveIndex(index);
   };
@@ -80,12 +114,40 @@ export default function Gallery() {
     triggerRef,
   });
 
+  // Carga de las fotos grandes: primero la que se está viendo, luego la siguiente y la anterior y después el resto,
+  // una a la vez para no competir entre sí. Si se cambia de foto, el orden se recalcula desde la nueva.
+  useEffect(() => {
+    if (activeIndex === null) return;
+    let cancelled = false;
+    const total = PHOTOS.length;
+    const order = [0, 1, total - 1, ...Array.from({ length: total }, (_, i) => i)]
+      .map((offset) => (activeIndex + offset) % total)
+      .filter((index, pos, list) => list.indexOf(index) === pos);
+
+    (async () => {
+      for (const index of order) {
+        if (cancelled) return;
+        const img = new Image();
+        img.src = PHOTOS[index].lg;
+        try {
+          await img.decode(); // espera la descarga y deja la imagen lista para pintarse sin tirones
+        } catch {
+          // Si falla, se marca igual: la etiqueta <img> mostrará su propio error y no se bloquea el visor
+        }
+        if (cancelled) return;
+        setReadyLarge((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [activeIndex]);
+
   const active = activeIndex !== null ? PHOTOS[activeIndex] : null;
 
   // Un recuadro de foto del mosaico (el botón es lo que se observa; el barrido de recorte se aplica a la capa interior)
   const renderTile = (photo, index) => (
     <motion.button
-      key={photo.src}
+      key={photo.sm}
       type="button"
       onClick={(e) => open(index, e)}
       aria-label={`Ampliar foto: ${photo.alt}`}
@@ -97,9 +159,10 @@ export default function Gallery() {
       <motion.span variants={tileVariants} className="absolute inset-0 block overflow-hidden bg-zinc-900">
         <motion.span variants={reduceMotion ? undefined : ZOOM_SETTLE} className="absolute inset-0 block">
           <img
-            src={photo.src}
+            src={photo.sm}
             alt=""
             loading="lazy"
+            decoding="async"
             className={`w-full h-full object-cover ${photo.position ?? ''} grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700`}
           />
         </motion.span>
@@ -184,17 +247,8 @@ export default function Gallery() {
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
               className="relative w-full max-w-4xl outline-none bg-white p-2 [backface-visibility:hidden]"
             >
-              {/* Todas las fotos se mantienen cargadas y solo se muestra la activa:
-                  así al cambiar de foto no hay parpadeo ni espera */}
-              {PHOTOS.map((photo, index) => (
-                <img
-                  key={photo.src}
-                  src={photo.src}
-                  alt={index === activeIndex ? photo.alt : ''}
-                  aria-hidden={index === activeIndex ? undefined : true}
-                  className={`${index === activeIndex ? 'block colorize' : 'hidden'} w-full aspect-square max-h-[calc(100svh-10rem)] object-contain bg-zinc-950`}
-                />
-              ))}
+              {/* Solo se monta la foto activa; las demás se descargan en segundo plano (ver el efecto de arriba) */}
+              <ViewerPhoto key={active.lg} photo={active} isReady={readyLarge.has(activeIndex)} />
 
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-3 px-2 pt-5 pb-3 sm:px-3">
                 <p className="basis-full sm:basis-0 sm:flex-1 min-w-0 font-sans font-bold text-sm sm:text-base text-zinc-950 leading-snug">

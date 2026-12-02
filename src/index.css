@@ -410,6 +410,21 @@
     }
   }
 
+  /* La foto grande del visor aparece con un fundido sobre su versión desenfocada */
+  .fade-in {
+    animation: fade-in 0.35s ease-out both;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
   .text-stroke-fertex {
     -webkit-text-stroke: 3px #CC0000;
   }
