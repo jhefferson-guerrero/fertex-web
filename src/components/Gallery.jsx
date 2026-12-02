@@ -39,7 +39,7 @@ const PHOTOS = [
 function ViewerPhoto({ photo, isReady }) {
   const [needsPlaceholder] = useState(!isReady);
   return (
-    <div className="colorize relative w-full aspect-square max-h-[calc(100svh-10rem)] overflow-hidden bg-zinc-950">
+    <div className="relative w-full aspect-square max-h-[calc(100svh-10rem)] overflow-hidden bg-zinc-950">
       {needsPlaceholder && (
         <img src={photo.sm} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-contain blur-md scale-105" />
       )}
@@ -163,7 +163,7 @@ export default function Gallery() {
             alt=""
             loading="lazy"
             decoding="async"
-            className={`w-full h-full object-cover ${photo.position ?? ''} grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700`}
+            className={`w-full h-full object-cover ${photo.position ?? ''} group-hover:scale-105 transition-transform duration-700`}
           />
         </motion.span>
         <span className="absolute inset-0 bg-zinc-950/20 group-hover:bg-transparent transition-colors duration-500" />
