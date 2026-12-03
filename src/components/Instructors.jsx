@@ -33,7 +33,7 @@ export default function Instructors() {
           </motion.p>
           <RevealTitle
             parts={[{ text: 'Nuestros' }, { text: 'Maestros', className: 'text-fertex-red' }]}
-            breakAt="md"
+            breakAt="md-xl"
             delay={0.1}
             className="font-display font-black text-5xl md:text-6xl lg:text-7xl uppercase text-zinc-950 tracking-tighter leading-none"
           />
