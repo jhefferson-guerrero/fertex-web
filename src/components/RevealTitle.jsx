@@ -6,7 +6,6 @@ import { motion, useReducedMotion } from 'framer-motion';
  * - `parts`: fragmentos del título, cada uno con su texto y (opcional) su clase de color:
  *     [{ text: 'Sobre' }, { text: 'Nosotros', className: 'text-fertex-red' }]
  * - `breakAt`: 'always' pone cada fragmento en su propia línea; 'md' lo hace solo desde pantallas medianas;
- *   'md-xl' lo hace en pantallas medianas y grandes, pero desde 1280 px (xl) vuelve a una sola línea;
  *   sin valor, los fragmentos fluyen en una misma línea.
  * - Se dispara una sola vez, al entrar en pantalla. Con "reducir movimiento" se muestra el texto sin animar.
  */
@@ -25,11 +24,7 @@ const MASK = 'inline-block overflow-hidden align-bottom pt-[0.14em] pb-[0.06em] 
 export default function RevealTitle({ as = 'h2', id, parts, breakAt, delay = 0, className = '' }) {
   const reduceMotion = useReducedMotion();
   const MotionTag = motion[as];
-  const partLayout =
-    breakAt === 'always' ? 'block'
-      : breakAt === 'md' ? 'inline md:block'
-        : breakAt === 'md-xl' ? 'inline md:block xl:inline'
-          : 'inline';
+  const partLayout = breakAt === 'always' ? 'block' : breakAt === 'md' ? 'inline md:block' : 'inline';
 
   return (
     <MotionTag
