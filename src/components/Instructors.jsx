@@ -18,9 +18,8 @@ export default function Instructors() {
   return (
     <section id="instructors" className="w-full bg-zinc-950 border-b-8 border-zinc-950">
 
-      {/* Cabecera: en escritorio se queda fija bajo el menú y las tarjetas suben por encima de ella (efecto cortina),
-          así en pantallas bajas las tarjetas llegan a verse completas */}
-      <div className="w-full border-b-8 border-zinc-950 bg-white p-8 lg:p-12 lg:sticky lg:top-[var(--header-h)] flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+      {/* Massive Header */}
+      <div className="w-full border-b-8 border-zinc-950 bg-white p-8 lg:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
         <div>
           <motion.p
             className="uppercase font-bold tracking-widest text-zinc-500 text-sm mb-4 border-l-4 border-fertex-red pl-4"
@@ -49,8 +48,8 @@ export default function Instructors() {
         </motion.p>
       </div>
 
-      {/* 3-Column Grid: va por encima de la cabecera fija */}
-      <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-3">
+      {/* 3-Column Grid */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-3">
         {instructors.map((instructor, index) => (
           <motion.div
             key={instructor.name}
