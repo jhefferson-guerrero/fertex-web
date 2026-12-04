@@ -24,7 +24,7 @@ export default function Location() {
       
       {/* Bento Dashboard Container - Centered clean card */}
       <motion.div 
-        className="max-w-6xl mx-auto border-8 border-zinc-950 flex flex-col lg:flex-row bg-white shadow-[12px_12px_0px_0px_rgba(24,24,27,1)] lg:shadow-[24px_24px_0px_0px_rgba(24,24,27,1)]"
+        className="max-w-6xl mx-auto lg:min-h-[clamp(520px,68svh,760px)] border-8 border-zinc-950 flex flex-col lg:flex-row bg-white shadow-[12px_12px_0px_0px_rgba(24,24,27,1)] lg:shadow-[24px_24px_0px_0px_rgba(24,24,27,1)]"
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
