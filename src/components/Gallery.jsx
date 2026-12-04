@@ -37,11 +37,30 @@ const PHOTOS = [
  * en segundo plano), se muestra nítida de inmediato.
  */
 function ViewerPhoto({ photo, isReady }) {
-  const [needsPlaceholder] = useState(!isReady);
+  const [needsPlaceholder, setNeedsPlaceholder] = useState(!isReady);
+  const [placeholderFading, setPlaceholderFading] = useState(false);
+
+  // Cuando la foto grande ya terminó su fundido, la versión desenfocada se retira: si se quedara detrás,
+  // su borde difuminado se vería como un halo a los lados de las fotos verticales
+  useEffect(() => {
+    if (!isReady || !needsPlaceholder) return undefined;
+    const startFade = setTimeout(() => setPlaceholderFading(true), 350);
+    const remove = setTimeout(() => setNeedsPlaceholder(false), 700);
+    return () => {
+      clearTimeout(startFade);
+      clearTimeout(remove);
+    };
+  }, [isReady, needsPlaceholder]);
+
   return (
     <div className="relative w-full aspect-square max-h-[calc(100svh-10rem)] overflow-hidden bg-zinc-950">
       {needsPlaceholder && (
-        <img src={photo.sm} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-contain blur-md scale-105" />
+        <img
+          src={photo.sm}
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-contain blur-md scale-105 transition-opacity duration-300 ${placeholderFading ? 'opacity-0' : ''}`}
+        />
       )}
       {isReady && (
         <img
