@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { id: 'gallery', href: '#gallery', label: 'Galería' },
   { id: 'instructors', href: '#instructors', label: 'Maestros' },
   { id: 'contact', href: '#contact', label: 'Ubicación' },
+  { id: 'social', href: '#social', label: 'Redes' },
 ];
 
 // Entrada del menú: la barra baja desde arriba y luego aparecen el logo y los enlaces, uno tras otro
